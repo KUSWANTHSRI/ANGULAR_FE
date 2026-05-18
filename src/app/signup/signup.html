@@ -1,0 +1,179 @@
+<div class="signup-container">
+
+  <div class="signup-card">
+
+    <h2>Employee Signup</h2>
+    <p class="subtitle">Create a new employee account</p>
+
+    <form (ngSubmit)="onSignup()">
+
+      <div class="form-group">
+        <label>Name <span>*</span></label>
+        <input
+          type="text"
+          name="name"
+          [(ngModel)]="employee.name"
+          placeholder="Enter employee name"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Email <span>*</span></label>
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="employee.email"
+          placeholder="Enter email"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Phone <span>*</span></label>
+        <input
+          type="text"
+          name="phone"
+          [(ngModel)]="employee.phone"
+          placeholder="Enter phone number"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Department <span>*</span></label>
+        <input
+          type="text"
+          name="department"
+          [(ngModel)]="employee.department"
+          placeholder="Enter department"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Designation <span>*</span></label>
+        <input
+          type="text"
+          name="designation"
+          [(ngModel)]="employee.designation"
+          placeholder="Enter designation"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Joining Date</label>
+        <input
+          type="date"
+          name="joiningDate"
+          [(ngModel)]="employee.joiningDate"
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Medical Registration No</label>
+        <input
+          type="text"
+          name="medicalRegistrationNo"
+          [(ngModel)]="employee.medicalRegistrationNo"
+          placeholder="Enter medical registration number"
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Specialization</label>
+        <input
+          type="text"
+          name="specialization"
+          [(ngModel)]="employee.specialization"
+          placeholder="Example: Cardiology"
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Qualification</label>
+        <input
+          type="text"
+          name="qualificationInput"
+          [(ngModel)]="qualificationInput"
+          placeholder="Example: MBBS, MD"
+        />
+        <small>Enter comma separated values</small>
+      </div>
+
+      <div class="form-group">
+        <label>Consultation Fee</label>
+        <input
+          type="number"
+          name="consultationFee"
+          [(ngModel)]="employee.consultationFee"
+          placeholder="Enter consultation fee"
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Availability Slots</label>
+        <input
+          type="text"
+          name="availabilityInput"
+          [(ngModel)]="availabilityInput"
+          placeholder="Example: 10AM-12PM, 4PM-6PM"
+        />
+        <small>Enter comma separated values</small>
+      </div>
+
+      <div class="form-group">
+        <label>Password <span>*</span></label>
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="employee.password"
+          placeholder="Enter password"
+          required
+        />
+      </div>
+
+      <!-- Roles from DB -->
+      <div class="form-group">
+        <label>Role <span>*</span></label>
+
+        <select
+          name="role   "
+          [(ngModel)]="employee.role"
+          required
+        >
+          <option value="">
+            {{ rolesLoading ? 'Loading roles...' : 'Select Role' }}
+          </option>
+
+          <option
+            *ngFor="let role of rolesList"
+            [value]="role"
+          >
+            {{ role }}
+          </option>
+        </select>
+
+        <small *ngIf="!rolesLoading && rolesList.length === 0">
+          No roles found in database.
+        </small>
+      </div>
+
+      <button type="submit" [disabled]="loading || rolesLoading">
+        {{ loading ? 'Registering...' : 'Signup Employee' }}
+      </button>
+
+      <p class="success" *ngIf="successMessage">
+        {{ successMessage }}
+      </p>
+
+      <p class="error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </p>
+
+    </form>
+
+  </div>
+
+</div>
